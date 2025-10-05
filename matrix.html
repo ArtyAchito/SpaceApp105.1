@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js"></script>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-width: 100vw;
+            background: rgb(0, 0, 0);
+            color: rgb(0, 255, 132);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 50px;
+            font-family: sans-serif;
+            border: 10px solid green;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background: linear-gradient(to left, rgb(128, 0, 255), red );
+        }
+    </style>
+</head>
+<body>
+    
+    
+    <h1 style="color: rgb(0, 255, 157);">Matrix</h1>
+    <div id="matrix-container" style="color: rgb(0, 238, 255);"></div> <br>
+    <button id="generate-matrix" style="border: 1px solid rgb(9, 255, 0); background-color: black; color: rgb(0, 255, 234); border-radius: 10%; font-family: sans-serif;">Generate Matrix</button>
+
+    <br>
+
+    <a href="index.html" style="color: rgb(0, 255, 0);; text-decoration: none; font-size: 20px;">Go Back to Space App</a>
+
+    <script>
+        document.getElementById('generate-matrix').addEventListener('click', function() {
+            const container = document.getElementById('matrix-container');
+            container.innerHTML = ''; // Clear previous matrix
+            const size = 5; // Example size
+            const matrix = [];
+            for (let i = 0; i < size; i++) {
+                const row = [];
+                for (let j = 0; j < size; j++) {
+                    row.push(Math.floor(Math.random() * 10)); // Random number between 0-9
+                }
+                matrix.push(row);
+            }
+
+            // Create table to display matrix
+            const table = document.createElement('table');
+            matrix.forEach(row => {
+                const tr = document.createElement('tr');
+                row.forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell;
+                    tr.appendChild(td);
+                });
+                table.appendChild(tr);
+            });
+            container.appendChild(table);
+        });
+    </script>
+</body>
+</html>
